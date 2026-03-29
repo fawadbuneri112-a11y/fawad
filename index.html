@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CoffeeHouse | Premium Cafe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#c59d5f;
+  --bg:#0b0b0b;
+  --card:#141414;
+  --soft:#1f1f1f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:#fff;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+}
+
+header h1{
+  color:var(--gold);
+  font-weight:600;
+}
+
+nav a{
+  color:#fff;
+  margin-left:25px;
+  text-decoration:none;
+  position:relative;
+}
+
+nav a::after{
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0%;
+  height:2px;
+  background:var(--gold);
+  transition:0.3s;
+}
+
+nav a:hover::after{width:100%}
+
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  flex-direction:column;
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+  url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover;
+}
+
+.hero h2{
+  font-size:60px;
+  max-width:700px;
+  animation:fadeUp 1s ease;
+}
+
+.hero p{
+  margin:15px 0;
+  opacity:0.8;
+}
+
+.hero button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:var(--gold);
+  color:#000;
+  font-weight:500;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.hero button:hover{
+  transform:scale(1.05);
+}
+
+.section{
+  padding:100px 60px;
+  text-align:center;
+}
+
+.section h2{
+  margin-bottom:40px;
+  font-size:36px;
+}
+
+.menu-items{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:30px;
+}
+
+.card{
+  background:var(--card);
+  padding:25px;
+  border-radius:20px;
+  width:220px;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  background:var(--soft);
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:15px;
+}
+
+.contact p{margin:8px 0}
+
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:#fff;
+  padding:15px;
+  border-radius:50%;
+  text-decoration:none;
+  font-size:20px;
+}
+
+footer{
+  padding:20px;
+  text-align:center;
+  background:#000;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:768px){
+  .hero h2{font-size:40px}
+  header{padding:15px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>CoffeeHouse</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Fresh Coffee Everyday</h2>
+  <p>Experience the finest coffee crafted with passion</p>
+  <button onclick="scrollToSection('menu')">Explore Menu</button>
+</section>
+
+<section class="section" id="menu">
+  <h2>Our Menu</h2>
+  <div class="menu-items">
+    <div class="card">Espresso ☕</div>
+    <div class="card">Latte 🥛</div>
+    <div class="card">Cappuccino 🧋</div>
+    <div class="card">Mocha 🍫</div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>About Us</h2>
+  <p>We serve premium coffee made from handpicked beans with love and perfection.</p>
+</section>
+
+<section class="section" id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" />
+    <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0" />
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" />
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <h2>Contact</h2>
+  <p>📍 Your City</p>
+  <p>📞 123456789</p>
+  <iframe src="https://maps.google.com/maps?q=karachi&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="300" style="border:0;border-radius:15px;"></iframe>
+</section>
+
+<a href="https://wa.me/123456789" class="whatsapp">💬</a>
+
+<footer>
+  <p>© 2026 CoffeeHouse</p>
+</footer>
+
+<script>
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
